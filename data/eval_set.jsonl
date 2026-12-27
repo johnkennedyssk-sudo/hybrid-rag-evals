@@ -1,0 +1,5 @@
+{"id":"q_001","query":"What is the max retry timeout for webhook delivery?","bucket":"exact_match","expected_doc_ids":["webhooks_spec.md"],"answerable":true}
+{"id":"q_002","query":"How often should we rotate signing keys?","bucket":"paraphrase","expected_doc_ids":["auth_guide.md"],"answerable":true}
+{"id":"q_003","query":"What status code means I hit the rate limit?","bucket":"exact_match","expected_doc_ids":["rate_limits.md"],"answerable":true}
+{"id":"q_004","query":"How fast must someone ack a sev-1 outage?","bucket":"paraphrase","expected_doc_ids":["incidents_faq.md"],"answerable":true}
+{"id":"q_005","query":"What is the SLA for mobile app store review times?","bucket":"unanswerable","expected_doc_ids":[],"answerable":false}
