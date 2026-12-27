@@ -1,6 +1,13 @@
 name: ci
 on: [push, pull_request]
 
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  TOKENIZERS_PARALLELISM: "false"
+  KMP_DUPLICATE_LIB_OK: "TRUE"
+  PYTHONPATH: "."
+
 jobs:
   test-and-eval:
     runs-on: ubuntu-latest
@@ -17,4 +24,4 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check src tests evals
       - run: python -m pytest -q
-      - run: PYTHONPATH=. python evals/run_retrieval_eval.py --mode rerank --check-thresholds evals/thresholds.json
+      - run: python evals/run_retrieval_eval.py --mode rerank --check-thresholds evals/thresholds.json

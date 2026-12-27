@@ -1,7 +1,6 @@
 import torch
 from sentence_transformers import CrossEncoder
 
-from src.ingest.chunker import Chunk
 from src.retrieval.bm25 import ScoredChunk
 
 
@@ -18,7 +17,7 @@ class CrossEncoderReranker:
             return []
         pairs = [(query, c.chunk.text) for c in candidates]
         with torch.inference_mode():
-            scores = self.model.predict(pairs, show_progress_bar=False)
+            scores = self.model.predict(pairs, batch_size=8, show_progress_bar=False)
 
         rescored: list[ScoredChunk] = [
             ScoredChunk(chunk=c.chunk, score=float(score))
